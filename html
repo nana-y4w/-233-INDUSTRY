@@ -1,0 +1,486 @@
+Here is an HTML document that builds a modern, fully responsive website for the "+233 TEENS INDUSTRY" youth project, featuring a glassmorphism design, Ghana flag colors, and interactive elements.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>+233 TEENS INDUSTRY | Project X Program</title>
+  <!-- Tailwind CSS v3 + Font Awesome + Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #0a0f1e, #03050b);
+      color: #f0f3fa;
+      overflow-x: hidden;
+    }
+    /* Glassmorphism Core */
+    .glass-card {
+      background: rgba(15, 25, 35, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 2rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(255, 215, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: rgba(218, 165, 32, 0.6);
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 200, 0, 0.3);
+    }
+    /* 3D tilt effect on specific cards */
+    .tilt-card {
+      transition: transform 0.25s ease, box-shadow 0.3s;
+    }
+    .tilt-card:hover {
+      transform: perspective(800px) rotateX(3deg) rotateY(3deg) translateY(-8px);
+      box-shadow: 0 30px 40px -15px rgba(0,0,0,0.5);
+    }
+    /* animated background gradient glow */
+    .hero-glow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(218, 37, 29, 0.2), rgba(252, 191, 73, 0.1), rgba(0, 128, 0, 0.15));
+      filter: blur(70px);
+      animation: pulseGlow 6s infinite alternate;
+      z-index: 0;
+    }
+    @keyframes pulseGlow {
+      0% { opacity: 0.4; transform: scale(1);}
+      100% { opacity: 0.9; transform: scale(1.1);}
+    }
+    /* custom Ghana star accent */
+    .ghana-star {
+      background: linear-gradient(135deg, #EF3340, #FCD116, #006B3E);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(95deg, #EF3340, #F5A623);
+      border: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 5px 15px rgba(239, 51, 64, 0.3);
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(239, 51, 64, 0.5);
+      filter: brightness(1.05);
+    }
+    .btn-outline-ghana {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      border: 1.5px solid #FCD116;
+      transition: all 0.2s;
+    }
+    .btn-outline-ghana:hover {
+      background: #FCD116;
+      color: #0a0f1e;
+      border-color: #EF3340;
+      transform: scale(1.02);
+    }
+    /* Navbar sticky glass */
+    .sticky-nav {
+      background: rgba(5, 10, 20, 0.7);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 209, 64, 0.3);
+    }
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f121f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F5A623;
+      border-radius: 10px;
+    }
+    /* roadmap step connector style */
+    .step-line {
+      position: relative;
+    }
+    @media (min-width: 768px) {
+      .step-line:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 30%;
+        right: -20%;
+        width: 40%;
+        height: 2px;
+        background: linear-gradient(90deg, #FCD116, #EF3340);
+        opacity: 0.5;
+      }
+    }
+    canvas#particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .relative {
+      z-index: 2;
+    }
+    section {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Canvas particle background (futuristic techy vibe) -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="sticky-nav fixed top-0 w-full z-50 py-4 px-6 md:px-12 transition-all">
+    <div class="max-w-7xl mx-auto flex justify-between items-center flex-wrap gap-3">
+      <div class="flex items-center gap-2 text-xl font-extrabold tracking-tight">
+        <i class="fas fa-microchip text-yellow-400 text-2xl"></i>
+        <span class="bg-gradient-to-r from-red-500 via-yellow-400 to-green-500 bg-clip-text text-transparent">+233 TEENS</span>
+        <span class="text-white">INDUSTRY</span>
+      </div>
+      <div class="flex gap-5 md:gap-7 text-sm md:text-base font-medium flex-wrap justify-center">
+        <a href="#home" class="hover:text-yellow-300 transition-colors duration-300">Home</a>
+        <a href="#about" class="hover:text-yellow-300 transition-colors">About</a>
+        <a href="#mission" class="hover:text-yellow-300 transition-colors">Mission</a>
+        <a href="#roadmap" class="hover:text-yellow-300 transition-colors">Roadmap</a>
+        <a href="#team" class="hover:text-yellow-300 transition-colors">Team</a>
+        <a href="#support" class="hover:text-yellow-300 transition-colors">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-24 md:pt-28">
+    <!-- HERO SECTION -->
+    <section id="home" class="relative px-5 md:px-12 max-w-7xl mx-auto mb-20">
+      <div class="hero-glow absolute top-0 left-0 w-full h-full"></div>
+      <div class="relative text-center py-12 md:py-20 glass-card rounded-3xl p-6 md:p-12 bg-opacity-30 backdrop-blur-md border border-white/20">
+        <div class="animate-fade-in">
+          <h1 class="text-5xl md:text-7xl font-black mb-4 tracking-tight">
+            <span class="bg-gradient-to-r from-red-600 via-yellow-400 to-green-600 bg-clip-text text-transparent">+233 TEENS INDUSTRY</span> 🚀
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto mb-8 font-medium">Project X Program – Building Ghana’s Next Teen Industry</p>
+          <div class="flex flex-col sm:flex-row gap-5 justify-center">
+            <button onclick="document.getElementById('support').scrollIntoView({behavior:'smooth'})" class="btn-primary px-8 py-4 rounded-full text-white font-bold text-lg shadow-xl transition-all flex items-center justify-center gap-2"><i class="fas fa-heart"></i> Support Us 💛</button>
+            <button id="heroJoinBtn" class="btn-outline-ghana px-8 py-4 rounded-full text-yellow-300 font-bold text-lg backdrop-blur-sm transition-all flex items-center justify-center gap-2"><i class="fab fa-whatsapp"></i> Join The Industry 🚀</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT SECTION with number + interactive pledge -->
+    <section id="support" class="max-w-7xl mx-auto px-5 md:px-12 mb-24">
+      <div class="glass-card p-6 md:p-10 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">🤝 Help us make this a reality</h2>
+        <p class="text-gray-300 text-lg mb-5">Every contribution fuels Ghana's teen-led industry revolution</p>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8 flex-wrap">
+          <div class="bg-black/40 rounded-2xl p-5 backdrop-blur-sm border border-yellow-500/30">
+            <i class="fas fa-phone-alt text-3xl text-yellow-400 mb-2 block"></i>
+            <p class="text-2xl font-mono font-bold tracking-wider">0535237306</p>
+            <a href="tel:0535237306" class="inline-block mt-3 bg-green-600 hover:bg-green-500 px-6 py-2 rounded-full transition-all text-white font-semibold"><i class="fas fa-phone"></i> Click to Call</a>
+          </div>
+          <div class="bg-black/40 rounded-2xl p-5 backdrop-blur-sm border border-yellow-500/30 min-w-[220px]">
+            <p class="font-semibold mb-2"><i class="fas fa-hand-holding-usd text-yellow-400"></i> Pledge Support</p>
+            <div class="flex gap-2 flex-wrap justify-center">
+              <input type="number" id="pledgeAmount" placeholder="Amount (GH₵)" class="px-4 py-2 rounded-full bg-gray-800 border border-yellow-500/50 text-white w-36 text-center">
+              <button id="pledgeBtn" class="bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-5 py-2 rounded-full transition-all">Pledge 🚀</button>
+            </div>
+            <p class="text-xs text-gray-400 mt-2">100% goes to teen programs</p>
+          </div>
+        </div>
+        <!-- Animated Donation Counter (Bonus) -->
+        <div class="mt-8 pt-4 border-t border-white/20">
+          <p class="text-gray-300 text-sm uppercase tracking-wider">🔥 Community Fuel 🔥</p>
+          <div class="text-3xl md:text-4xl font-black flex items-center justify-center gap-2">
+            <i class="fas fa-chart-line text-green-400"></i>
+            <span id="totalSupportCounter">GH₵ 18,420</span>
+          </div>
+          <p class="text-xs text-yellow-300">supporters & teens building the movement</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="max-w-7xl mx-auto px-5 md:px-12 mb-24">
+      <div class="glass-card p-6 md:p-10">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <div class="flex gap-2 text-red-500 text-4xl mb-3"><i class="fas fa-cogs"></i><i class="fas fa-palette"></i><i class="fas fa-microchip"></i></div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">What is <span class="ghana-star">+233 TEENS INDUSTRY</span>?</h2>
+            <p class="text-gray-200 leading-relaxed text-lg">We are a nationwide teen movement in Ghana fusing <strong class="text-yellow-300">technology, creativity, and entrepreneurship</strong> to build a self-sustaining youth industry. From coding and filmmaking to digital business, we equip young Ghanaians with future-proof skills, mentorship, and real opportunities. No teen left behind — we create the next wave of African innovators.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-4 text-center">
+            <div class="bg-white/5 p-4 rounded-2xl border-l-4 border-red-500"><i class="fas fa-laptop-code text-3xl text-red-400"></i><p class="font-bold mt-2">Tech Skills</p></div>
+            <div class="bg-white/5 p-4 rounded-2xl border-l-4 border-yellow-500"><i class="fas fa-lightbulb text-3xl text-yellow-400"></i><p class="font-bold mt-2">Creative Labs</p></div>
+            <div class="bg-white/5 p-4 rounded-2xl border-l-4 border-green-500"><i class="fas fa-chalkboard-user text-3xl text-green-400"></i><p class="font-bold mt-2">Mentorship</p></div>
+            <div class="bg-white/5 p-4 rounded-2xl border-l-4 border-orange-400"><i class="fas fa-briefcase text-3xl text-orange-300"></i><p class="font-bold mt-2">Industry Access</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION & VISION Section -->
+    <section id="mission" class="max-w-7xl mx-auto px-5 md:px-12 mb-24">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="glass-card p-6 tilt-card">
+          <i class="fas fa-bullseye text-4xl text-red-500 mb-4"></i>
+          <h3 class="text-2xl font-bold mb-3">🎯 Mission</h3>
+          <p class="text-gray-200">Build a teen-driven ecosystem in Ghana where young creatives and tech minds access resources, education, and capital to launch their own ventures, breaking barriers and creating wealth.</p>
+        </div>
+        <div class="glass-card p-6 tilt-card">
+          <i class="fas fa-eye text-4xl text-green-500 mb-4"></i>
+          <h3 class="text-2xl font-bold mb-3">🌟 Vision</h3>
+          <p class="text-gray-200">Create a self-sustaining youth industry — a Ghana where teens are founders, CTOs, and creative directors shaping Africa's digital & cultural renaissance by 2030.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANS AHEAD: ROADMAP (timeline/steps) -->
+    <section id="roadmap" class="max-w-7xl mx-auto px-5 md:px-12 mb-24">
+      <h2 class="text-4xl font-bold text-center mb-4"><i class="fas fa-road"></i> Plans Ahead — The Industry Blueprint</h2>
+      <p class="text-center text-gray-300 mb-12">Our roadmap to build a teen-led industrial wave</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 step-line">
+        <div class="glass-card p-6 text-center tilt-card relative">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-yellow-400 flex items-center justify-center text-black font-black text-xl mx-auto mb-4">1</div>
+          <h3 class="text-xl font-bold">Phase 1: Community Building</h3>
+          <p class="text-gray-300 text-sm mt-2">Launch regional teen hubs, online forums & school ambassadors across Ghana.</p>
+        </div>
+        <div class="glass-card p-6 text-center tilt-card relative">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-500 to-green-500 flex items-center justify-center text-black font-black text-xl mx-auto mb-4">2</div>
+          <h3 class="text-xl font-bold">Phase 2: Skill Training</h3>
+          <p class="text-gray-300 text-sm mt-2">Intensive bootcamps: AI, web dev, 3D design, content creation, and media production.</p>
+        </div>
+        <div class="glass-card p-6 text-center tilt-card relative">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-yellow-300 flex items-center justify-center text-black font-black text-xl mx-auto mb-4">3</div>
+          <h3 class="text-xl font-bold">Phase 3: Industry Creation</h3>
+          <p class="text-gray-300 text-sm mt-2">Launch teen-led studios, tech startups, and digital business incubator.</p>
+        </div>
+        <div class="glass-card p-6 text-center tilt-card relative">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-600 to-orange-400 flex items-center justify-center text-black font-black text-xl mx-auto mb-4">4</div>
+          <h3 class="text-xl font-bold">Phase 4: School Expansion</h3>
+          <p class="text-gray-300 text-sm mt-2">Partner with 200+ schools, provide curriculum and innovation labs nationwide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN THE INDUSTRY SECTION (WhatsApp CTA) -->
+    <section id="join" class="max-w-7xl mx-auto px-5 md:px-12 mb-24">
+      <div class="glass-card p-8 md:p-12 text-center bg-gradient-to-r from-red-900/30 to-green-900/30">
+        <i class="fab fa-whatsapp text-6xl text-green-400 mb-4 animate-pulse"></i>
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-3">🚀 Join The Industry</h2>
+        <p class="text-xl text-gray-200 max-w-2xl mx-auto mb-6">Are you a teen ready to be part of something big? Connect with our hive of young creators, developers & future CEOs.</p>
+        <button id="whatsappJoinBtn" class="bg-[#25D366] hover:bg-[#20b859] text-black font-bold py-4 px-10 rounded-full text-xl shadow-xl transition-all flex items-center gap-3 mx-auto"><i class="fab fa-whatsapp text-2xl"></i> Join The Movement Now</button>
+        <p class="text-sm mt-5 text-yellow-300">⚡ Limited slots for early teens — first 500 get exclusive mentorship</p>
+      </div>
+    </section>
+
+    <!-- TEAM / COMMUNITY SECTION (glassy cards) -->
+    <section id="team" class="max-w-7xl mx-auto px-5 md:px-12 mb-24">
+      <h2 class="text-4xl font-bold text-center mb-4"><i class="fas fa-users"></i> The Core Crew</h2>
+      <p class="text-center text-gray-300 mb-10">Driving the vision, empowering Ghana’s next generation</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        <div class="glass-card p-5 text-center hover:scale-105 transition-all">
+          <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-red-500 to-yellow-400 flex items-center justify-center text-3xl font-black">KS</div>
+          <h3 class="text-xl font-bold mt-3">Kelvin Sarpong</h3>
+          <p class="text-yellow-300 text-sm">Founder & Visionary</p>
+          <p class="text-xs text-gray-400 mt-2">"Teens are not tomorrow’s leaders — they are today’s builders."</p>
+        </div>
+        <div class="glass-card p-5 text-center hover:scale-105 transition-all">
+          <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-yellow-400 to-green-500 flex items-center justify-center text-3xl font-black">NA</div>
+          <h3 class="text-xl font-bold mt-3">Nana Addo</h3>
+          <p class="text-yellow-300 text-sm">Head of Tech & Innovation</p>
+        </div>
+        <div class="glass-card p-5 text-center hover:scale-105 transition-all">
+          <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-green-500 to-red-500 flex items-center justify-center text-3xl font-black">EA</div>
+          <h3 class="text-xl font-bold mt-3">Efua Asante</h3>
+          <p class="text-yellow-300 text-sm">Creative Director</p>
+        </div>
+        <div class="glass-card p-5 text-center hover:scale-105 transition-all">
+          <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-red-600 to-yellow-600 flex items-center justify-center text-3xl font-black">MO</div>
+          <h3 class="text-xl font-bold mt-3">Michael Ofori</h3>
+          <p class="text-yellow-300 text-sm">Community Coordinator</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER Ghana theme -->
+    <footer class="relative z-10 border-t border-yellow-500/30 bg-black/40 backdrop-blur-md mt-10">
+      <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex flex-col items-center md:items-start gap-2">
+          <div class="flex gap-2 text-2xl font-black"><i class="fas fa-star-of-life text-red-500"></i>+233 TEENS INDUSTRY</div>
+          <p class="text-sm text-gray-400">© 2025 — Building the future, Ghana first 🇬🇭</p>
+        </div>
+        <div class="flex gap-6 text-2xl">
+          <a href="#" class="hover:text-yellow-400 transition-all"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-yellow-400 transition-all"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-yellow-400 transition-all"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="hover:text-yellow-400 transition-all"><i class="fab fa-github"></i></a>
+        </div>
+        <div class="text-xs text-center md:text-right text-gray-400 flex gap-3">
+          <span><i class="fas fa-map-marker-alt text-red-500"></i> Accra, Kumasi, Takoradi</span>
+          <span><i class="fas fa-flag-checkered text-green-500"></i> #GenZIndustry</span>
+        </div>
+      </div>
+      <div class="h-1 w-full bg-gradient-to-r from-red-600 via-yellow-400 to-green-600"></div>
+    </footer>
+  </main>
+
+  <script>
+    // --- CONFIGURATION (EASY EDIT) ---
+    // WhatsApp link - change this easily!
+    const WHATSAPP_LINK = "https://wa.me/233501234567?text=Hi!%20I%20am%20ready%20to%20join%20%2B233%20TEENS%20INDUSTRY%20🚀%20Let's%20build!";
+    
+    // Support phone number constant (already visible)
+    // Attach WhatsApp buttons to all join actions
+    const joinButtons = document.querySelectorAll("#heroJoinBtn, #whatsappJoinBtn");
+    joinButtons.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.open(WHATSAPP_LINK, "_blank");
+      });
+    });
+    
+    // --- ANIMATED DONATION COUNTER + PLEDGE SYSTEM (bonus functional)
+    let currentTotal = 18420;  // base amount (GH₵)
+    const counterElement = document.getElementById("totalSupportCounter");
+    
+    function animateCounter(newValue) {
+      if (!counterElement) return;
+      let start = parseFloat(counterElement.innerText.replace("GH₵ ", "").replace(",", "")) || currentTotal;
+      let end = newValue;
+      let duration = 400;
+      let stepTime = 20;
+      let steps = duration / stepTime;
+      let increment = (end - start) / steps;
+      let currentStep = 0;
+      let interval = setInterval(() => {
+        currentStep++;
+        let nextVal = start + increment * currentStep;
+        if (currentStep >= steps) {
+          clearInterval(interval);
+          counterElement.innerText = `GH₵ ${Math.round(end).toLocaleString()}`;
+          currentTotal = end;
+        } else {
+          counterElement.innerText = `GH₵ ${Math.round(nextVal).toLocaleString()}`;
+        }
+      }, stepTime);
+    }
+    
+    // Pledge button logic
+    const pledgeBtn = document.getElementById("pledgeBtn");
+    const pledgeInput = document.getElementById("pledgeAmount");
+    if (pledgeBtn) {
+      pledgeBtn.addEventListener("click", () => {
+        let amount = parseFloat(pledgeInput.value);
+        if (isNaN(amount) || amount <= 0) {
+          alert("Please enter a valid amount (GH₵) to support teen industry 💛");
+          return;
+        }
+        currentTotal += amount;
+        animateCounter(currentTotal);
+        // Visual feedback
+        const tempMsg = document.createElement("div");
+        tempMsg.innerText = `🎉 +GH₵ ${amount} pledged! Thank you, hero!`;
+        tempMsg.className = "fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-5 py-2 rounded-full text-sm z-50 animate-bounce shadow-xl";
+        document.body.appendChild(tempMsg);
+        setTimeout(() => tempMsg.remove(), 2500);
+        pledgeInput.value = "";
+      });
+    }
+    
+    // Smooth scroll for all nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === "#" || targetId === "") return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    
+    // --- Canvas Particles (techy background)
+    const canvas = document.getElementById('particle-canvas');
+    let ctx = canvas.getContext('2d');
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let particles = [];
+    const PARTICLE_COUNT = 90;
+    
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    
+    function createParticles() {
+      particles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 3 + 1,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.2,
+          color: `rgba(${Math.random() * 100 + 155}, ${Math.random() * 80 + 100}, 50, ${Math.random() * 0.5 + 0.2})`
+        });
+      }
+    }
+    
+    function drawParticles() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      for (let p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+      }
+      requestAnimationFrame(drawParticles);
+    }
+    
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createParticles();
+    });
+    resizeCanvas();
+    createParticles();
+    drawParticles();
+    
+    // additional star effect: change background hero glow dynamically
+    // Add 3D tilt to mission cards is already handled with .tilt-card class
+    
+    // Initial counter formatting
+    if (counterElement) counterElement.innerText = `GH₵ ${currentTotal.toLocaleString()}`;
+    
+    // fallback for tiny mobile layout fix
+    const styleFix = document.createElement('style');
+    styleFix.textContent = `@media (max-width: 640px) { .step-line:not(:last-child)::after { display: none; } }`;
+    document.head.appendChild(styleFix);
+  </script>
+</body>
+</html>
+```
